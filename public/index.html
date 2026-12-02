@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Catur Jawa Online</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <div class="tag">PERMAINAN TRADISIONAL</div>
+
+            <h1>CATUR JAWA</h1>
+
+            <p class="subtitle">
+                Multiplayer Real-Time
+            </p>
+
+            <p id="connectionStatus" class="connection">
+                Menghubungkan ke server...
+            </p>
+        </header>
+
+        <!-- HALAMAN LOBBY -->
+
+        <section id="lobby" class="panel">
+
+            <h2>Lobby Permainan</h2>
+
+            <p>Bermain bersama teman secara online.</p>
+
+            <button id="createBtn" class="primary" disabled>
+                Buat Room Baru
+            </button>
+
+            <div class="separator">ATAU</div>
+
+            <label for="roomInput">Kode Room</label>
+
+            <input
+                id="roomInput"
+                type="text"
+                maxlength="6"
+                placeholder="Masukkan kode room"
+                autocomplete="off"
+                spellcheck="false"
+            >
+
+            <button id="joinBtn" disabled>
+                Gabung Room
+            </button>
+
+        </section>
+
+        <!-- HALAMAN PERMAINAN -->
+
+        <section id="game" class="panel" hidden>
+
+            <div class="room-info">
+
+                <span>KODE ROOM</span>
+
+                <strong id="roomCode">------</strong>
+
+                <button id="copyBtn" class="small">
+                    Salin Kode
+                </button>
+
+            </div>
+
+            <div class="players">
+
+                <div class="player-card">
+                    <div class="legend gold"></div>
+                    <span>Pemain 1</span>
+                    <strong id="scoreX">0</strong>
+                </div>
+
+                <div class="player-card">
+                    <div class="legend blue"></div>
+                    <span>Pemain 2</span>
+                    <strong id="scoreO">0</strong>
+                </div>
+
+            </div>
+
+            <p id="myRole"></p>
+
+            <h3 id="gameStatus" aria-live="polite">
+                Menunggu lawan...
+            </h3>
+
+            <p id="phaseText"></p>
+
+            <!-- PAPAN PERMAINAN -->
+
+            <div id="board">
+
+                <svg class="board-lines"
+                     viewBox="0 0 300 300"
+                     aria-hidden="true">
+
+                    <path d="
+                        M30 30 H270
+                        M30 150 H270
+                        M30 270 H270
+
+                        M30 30 V270
+                        M150 30 V270
+                        M270 30 V270
+
+                        M30 30 L270 270
+                        M270 30 L30 270
+                    "/>
+
+                </svg>
+
+                <button class="node" data-index="0"
+                    style="--x:10%;--y:10%"
+                    aria-label="Titik 1"></button>
+
+                <button class="node" data-index="1"
+                    style="--x:50%;--y:10%"
+                    aria-label="Titik 2"></button>
+
+                <button class="node" data-index="2"
+                    style="--x:90%;--y:10%"
+                    aria-label="Titik 3"></button>
+
+                <button class="node" data-index="3"
+                    style="--x:10%;--y:50%"
+                    aria-label="Titik 4"></button>
+
+                <button class="node" data-index="4"
+                    style="--x:50%;--y:50%"
+                    aria-label="Titik 5"></button>
+
+                <button class="node" data-index="5"
+                    style="--x:90%;--y:50%"
+                    aria-label="Titik 6"></button>
+
+                <button class="node" data-index="6"
+                    style="--x:10%;--y:90%"
+                    aria-label="Titik 7"></button>
+
+                <button class="node" data-index="7"
+                    style="--x:50%;--y:90%"
+                    aria-label="Titik 8"></button>
+
+                <button class="node" data-index="8"
+                    style="--x:90%;--y:90%"
+                    aria-label="Titik 9"></button>
+
+            </div>
+
+            <button id="rematchBtn" class="primary" hidden>
+                Main Lagi
+            </button>
+
+            <button id="leaveBtn" class="danger">
+                Keluar Room
+            </button>
+
+        </section>
+
+        <p id="message" role="status"></p>
+
+        <!-- PETUNJUK PERMAINAN -->
+
+        <details class="panel instructions">
+
+            <summary>Cara Bermain</summary>
+
+            <ol>
+                <li>Buat room dan bagikan kode kepada teman.</li>
+                <li>Setiap pemain memiliki tiga bidak.</li>
+                <li>Letakkan bidak secara bergantian.</li>
+                <li>Setelah enam bidak berada di papan,
+                    pilih dan geser bidak mengikuti garis.</li>
+                <li>Susun tiga bidak dalam satu garis
+                    untuk memenangkan permainan.</li>
+            </ol>
+
+        </details>
+
+        <footer>
+            Catur Jawa Online | Game Multiplayer
+        </footer>
+
+    </main>
+
+    <!-- Library Socket.IO dari server -->
+    <script src="/socket.io/socket.io.js"></script>
+
+    <!-- JavaScript client -->
+    <script src="game.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,560 @@
+
+/* =========================================
+   CATUR JAWA - MAIN STYLESHEET
+   ========================================= */
+
+:root {
+    --background: #59351f;
+    --panel: #123d32;
+    --panel-dark: #102a22;
+    --gold: #e6b86a;
+    --text: #f8f3e8;
+    --muted: #c4d3c8;
+    --blue: #319bd5;
+    --brown: #795030;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    margin: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =================================
+   BACKGROUND BATIK FULL SCREEN
+   ================================= */
+
+html {
+    min-height: 100%;
+    margin: 0;
+    background-color: #ead7b2;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+
+    background-color: #ead7b2;
+
+    /* Motif batik memenuhi layar */
+    background-image: url("/batik.svg");
+    background-repeat: repeat;
+    background-position: center center;
+    background-size: 280px 280px;
+    background-attachment: fixed;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Pastikan konten berada di atas background */
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =========================================
+   CONTAINER
+   ========================================= */
+
+.container {
+    width: min(94%, 480px);
+    margin: 0 auto;
+    padding: 28px 0;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.tag {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+h1 {
+    margin: 12px 0 5px;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 9vw, 44px);
+    letter-spacing: 4px;
+    color: var(--gold);
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 22px;
+    color: var(--text);
+}
+
+.subtitle {
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+.connection {
+    font-size: 12px;
+    color: #8be5b1;
+}
+
+/* =========================================
+   PANEL / CARD
+   ========================================= */
+
+.panel {
+    background: rgb(18, 61, 50, 0.45);
+    border: 1px solid rgba(230, 184, 106, 0.45);
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 16px;
+    text-align: center;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+.panel p {
+    line-height: 1.5;
+}
+
+/* =========================================
+   BUTTON
+   ========================================= */
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+
+    background: #345b4b;
+    color: white;
+
+    font-weight: bold;
+    cursor: pointer;
+
+    margin-top: 10px;
+
+    transition: 0.2s;
+    touch-action: manipulation;
+}
+
+button:hover:not(:disabled) {
+    filter: brightness(1.15);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.primary {
+    background: var(--gold);
+    color: #2b241b;
+}
+
+.danger {
+    background: #783c3c;
+}
+
+.small {
+    width: auto;
+    font-size: 12px;
+    padding: 8px 16px;
+}
+
+/* =========================================
+   INPUT
+   ========================================= */
+
+input {
+    width: 100%;
+    padding: 13px;
+
+    text-align: center;
+    text-transform: uppercase;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #122a24;
+    color: white;
+
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+input:focus {
+    outline: 2px solid var(--gold);
+}
+
+/* =========================================
+   SEPARATOR
+   ========================================= */
+
+.separator {
+    margin: 22px 0;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   ROOM INFORMATION
+   ========================================= */
+
+.room-info {
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--panel-dark);
+}
+
+.room-info span {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+#roomCode {
+    display: block;
+    font-size: 28px;
+    color: var(--gold);
+    letter-spacing: 5px;
+    margin-top: 8px;
+}
+
+/* =========================================
+   PLAYER INFORMATION
+   ========================================= */
+
+.players {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.player-card {
+    background: var(--panel-dark);
+    padding: 15px 8px;
+    border-radius: 12px;
+}
+
+.player-card span {
+    display: block;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.player-card strong {
+    font-size: 25px;
+}
+
+.legend {
+    margin: auto;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.5);
+}
+
+.gold {
+    background: var(--gold);
+}
+
+.blue {
+    background: var(--blue);
+}
+
+#myRole {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* =========================================
+   GAME STATUS
+   ========================================= */
+
+#gameStatus {
+    color: var(--gold);
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+#phaseText {
+    font-size: 13px;
+    color: var(--muted);
+    min-height: 18px;
+}
+
+#message {
+    text-align: center;
+    min-height: 20px;
+    color: #ffd09b;
+    font-size: 14px;
+}
+
+/* =========================================
+   PAPAN CATUR JAWA
+   ========================================= */
+
+#board {
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 1 / 1;
+
+    position: relative;
+    margin: 20px auto;
+
+    background: linear-gradient(
+        135deg,
+        #f1d4a1,
+        #c79a60
+    );
+
+    border: 4px solid #896139;
+    border-radius: 15px;
+
+    box-shadow:
+        inset 0 0 25px rgba(112, 69, 25, 0.27),
+        0 8px 20px rgba(0, 0, 0, 0.25);
+
+    overflow: visible;
+}
+
+/* GARIS PAPAN */
+
+.board-lines {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    margin: 0;
+
+    pointer-events: none;
+    overflow: visible;
+}
+
+.board-lines path {
+    stroke: #795030;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+/* =========================================
+   TITIK PERMAINAN
+   ========================================= */
+
+.node {
+    position: absolute;
+
+    left: var(--x);
+    top: var(--y);
+
+    transform: translate(-50%, -50%);
+
+    width: 10%;
+    height: 10%;
+    aspect-ratio: 1 / 1;
+
+    padding: 0;
+    margin: 0;
+
+    border: 3px solid transparent;
+    border-radius: 50%;
+
+    background: transparent;
+    box-shadow: none;
+
+    z-index: 5;
+    cursor: pointer;
+}
+
+/* TITIK KOSONG */
+
+.node::after {
+    content: "";
+
+    position: absolute;
+
+    width: 25%;
+    height: 25%;
+
+    left: 37.5%;
+    top: 37.5%;
+
+    border-radius: 50%;
+    background: var(--brown);
+}
+
+/* BIDAK PEMAIN PERTAMA */
+
+.node.x {
+    background: radial-gradient(
+        circle at 30% 25%,
+        #ffe4aa,
+        #b97726
+    );
+
+    border-color: #805521;
+
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* BIDAK PEMAIN KEDUA */
+
+.node.o {
+    background: radial-gradient(
+        circle at 30% 25%,
+        #94ddff,
+        #126599
+    );
+
+    border-color: #164a65;
+
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* HILANGKAN TITIK KECIL PADA BIDAK */
+
+.node.x::after,
+.node.o::after {
+    display: none;
+}
+
+/* BIDAK TERPILIH */
+
+.node.selected {
+    outline: 4px solid white;
+    outline-offset: 2px;
+}
+
+/* POSISI YANG BISA DIPILIH */
+
+.node.available::after {
+    background: #2c9b53;
+
+    box-shadow:
+        0 0 0 7px rgba(81, 187, 103, 0.3);
+}
+
+/* POSISI KEMENANGAN */
+
+.node.winning {
+    outline: 4px solid #5bfc70;
+    outline-offset: 2px;
+}
+
+/* BIDAK TIDAK BOLEH MENGHILANG SAAT DISABLE */
+
+.node:disabled {
+    opacity: 1;
+}
+
+/* =========================================
+   PETUNJUK PERMAINAN
+   ========================================= */
+
+.instructions {
+    text-align: left;
+}
+
+.instructions summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--text);
+}
+
+.instructions li {
+    line-height: 1.6;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 24px 0;
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 94%;
+        padding: 20px 0;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    #board {
+        width: 100%;
+    }
+
+    .node {
+        width: 11%;
+        height: 11%;
+    }
+
+    body {
+        background-size: 320px 320px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .panel {
+        padding: 15px;
+    }
+
+    .container {
+        padding-top: 15px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .node {
+        width: 12%;
+        height: 12%;
+    }
+}
